@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa Monteverde — Goč | Ceo smeštaj samo za vas</title>
+<meta name="description" content="Villa Monteverde — A-frame vila od 100m² na padinama Goča, 15km od Vrnjačke Banje. Bazen, đakuzi, fire pit, pogled na planinu. Rezervišite svoj odmor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c9a14a;
+    --gold-light:#e8cd8a;
+    --gold-deep:#b08930;
+    --black:#0b0b0d;
+    --black-soft:#141417;
+    --black-card:#1b1b1f;
+    --line:rgba(201,161,74,.25);
+    --text:#ece9e3;
+    --muted:#a9a59c;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Montserrat',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .gold{color:var(--gold)}
+  .container{width:min(1180px,92%);margin:0 auto}
+  .eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1rem}
+  .section{padding:7rem 0}
+  .section-title{font-size:clamp(2.1rem,4.5vw,3.4rem);margin-bottom:1.2rem}
+  .lead{color:var(--muted);font-size:1.05rem;max-width:60ch}
+
+  /* Buttons */
+  .btn{display:inline-block;padding:.95rem 2.1rem;font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;cursor:pointer;border:1px solid var(--gold);transition:.3s;border-radius:2px}
+  .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1407;border:none}
+  .btn-primary:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,161,74,.3)}
+  .btn-ghost{background:transparent;color:var(--gold)}
+  .btn-ghost:hover{background:var(--gold);color:#1a1407}
+
+  /* Nav */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.4s;padding:1.4rem 0}
+  header.scrolled{background:rgba(11,11,13,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:.8rem 0}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.35rem;letter-spacing:.05em;color:#fff}
+  .brand img{height:42px;width:42px;object-fit:contain}
+  .brand b{font-weight:600}
+  .brand .gold{font-weight:700}
+  .nav-links{display:flex;gap:2.2rem;align-items:center}
+  .nav-links a{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);font-weight:400;transition:.25s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{padding:.6rem 1.4rem;border:1px solid var(--gold);color:var(--gold);border-radius:2px;font-weight:500}
+  .nav-cta:hover{background:var(--gold);color:#1a1407}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+  .burger span{width:26px;height:2px;background:var(--gold);transition:.3s}
+
+  /* Hero */
+  .hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .hero-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.55) 0%,rgba(11,11,13,.4) 45%,rgba(11,11,13,.9) 100%);z-index:2}
+  .hero-inner{position:relative;z-index:3;padding:0 1rem;max-width:900px}
+  .hero h1{font-size:clamp(2.8rem,8vw,5.6rem);letter-spacing:.06em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+  .hero .place{display:inline-flex;align-items:center;gap:.6rem;margin:1.1rem 0;letter-spacing:.3em;text-transform:uppercase;font-size:.82rem;color:var(--gold-light)}
+  .hero .place::before,.hero .place::after{content:"";width:42px;height:1px;background:var(--gold)}
+  .hero p.tag{color:#e7e4dd;font-size:1.15rem;font-weight:300;max-width:54ch;margin:0 auto 2.3rem}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .scroll-ind{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--gold);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;animation:bob 2s infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* Specs strip */
+  .specs{background:var(--black-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .specs-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+  .spec{flex:1;min-width:150px;text-align:center;padding:2.1rem 1rem;border-right:1px solid var(--line)}
+  .spec:last-child{border-right:none}
+  .spec .n{font-family:var(--serif);font-size:1.9rem;color:var(--gold);font-weight:600}
+  .spec .l{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+  /* About */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+  .split img{width:100%;height:540px;object-fit:cover;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .about p{color:var(--muted);margin-top:1.3rem}
+  .frame{position:relative;padding:14px}
+  .frame::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);border-radius:4px;transform:translate(18px,18px);z-index:-1;opacity:.5}
+
+  /* Why us */
+  .why{background:var(--black-soft)}
+  .why-head{text-align:center;margin-bottom:3.5rem}
+  .why-head .lead{margin:0 auto}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+  .card{background:var(--black-card);border:1px solid var(--line);border-radius:4px;padding:2.4rem 1.8rem;transition:.35s}
+  .card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .card .ico{font-size:1.8rem;margin-bottom:1rem}
+  .card h3{font-size:1.5rem;color:#fff;margin-bottom:.6rem}
+  .card p{color:var(--muted);font-size:.94rem}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px}
+  .gallery a{overflow:hidden;border-radius:4px;position:relative;cursor:pointer}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:.6s}
+  .gallery a:hover img{transform:scale(1.08)}
+  .gallery a::after{content:"⤢";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,11,13,.5);color:var(--gold);font-size:1.6rem;opacity:0;transition:.3s}
+  .gallery a:hover::after{opacity:1}
+  .g-tall{grid-row:span 2}
+  .g-wide{grid-column:span 2}
+  .g-big{grid-column:span 2;grid-row:span 2}
+
+  /* Amenities */
+  .amen{background:var(--black-soft)}
+  .amen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.1rem 2rem;margin-top:3rem}
+  .amen-item{display:flex;align-items:center;gap:.9rem;padding:.7rem 0;border-bottom:1px solid rgba(201,161,74,.12);color:var(--text);font-size:.96rem}
+  .amen-item .dot{color:var(--gold);font-size:1.1rem}
+
+  /* Location */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+  .loc-map{border:1px solid var(--line);border-radius:6px;overflow:hidden;height:420px;filter:grayscale(.3) contrast(1.05)}
+  .loc-map iframe{width:100%;height:100%;border:0}
+  .dist{list-style:none;margin-top:1.8rem}
+  .dist li{display:flex;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--line);color:var(--text)}
+  .dist li span:last-child{color:var(--gold);font-weight:500}
+
+  /* Booking */
+  .book{background:linear-gradient(180deg,var(--black) 0%,var(--black-soft) 100%)}
+  .book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
+  .form{background:var(--black-card);border:1px solid var(--line);border-radius:6px;padding:2.6rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .field{margin-bottom:1.2rem;display:flex;flex-direction:column}
+  .field label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+  .field input,.field select,.field textarea{background:var(--black-soft);border:1px solid var(--line);border-radius:3px;padding:.85rem 1rem;color:var(--text);font-family:var(--sans);font-size:.95rem;transition:.25s}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,161,74,.15)}
+  .field textarea{resize:vertical;min-height:90px}
+  .form .btn-primary{width:100%;margin-top:.4rem}
+  .form-note{font-size:.78rem;color:var(--muted);margin-top:1rem;text-align:center}
+  .form-success{display:none;text-align:center;padding:1.2rem;margin-top:1rem;border:1px solid var(--gold);border-radius:4px;background:rgba(201,161,74,.08);color:var(--gold-light)}
+  .book-info h2{margin-bottom:1.2rem}
+  .book-info .lead{margin-bottom:2rem}
+  .contact-line{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+  .contact-line .ci{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0}
+  .contact-line small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+
+  /* Footer */
+  footer{background:#070708;border-top:1px solid var(--line);padding:3.5rem 0 2rem;text-align:center}
+  .foot-brand{font-family:var(--serif);font-size:1.6rem;color:#fff;margin-bottom:1rem}
+  .foot-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin:1.4rem 0;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+  .foot-links a:hover{color:var(--gold)}
+  .copy{color:var(--muted);font-size:.78rem;margin-top:1.4rem}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:rgba(5,5,6,.95);z-index:200;display:none;align-items:center;justify-content:center;padding:2rem}
+  .lb.open{display:flex}
+  .lb img{max-width:92%;max-height:88%;border-radius:4px;box-shadow:0 0 60px rgba(0,0,0,.7)}
+  .lb-close{position:absolute;top:24px;right:32px;color:var(--gold);font-size:2.4rem;cursor:pointer;line-height:1}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);color:var(--gold);font-size:2.6rem;cursor:pointer;padding:1rem;user-select:none}
+  .lb-prev{left:18px}.lb-next{right:18px}
+
+  .reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Mobile */
+  @media(max-width:880px){
+    .section{padding:4.5rem 0}
+    .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:78%;max-width:340px;background:var(--black-soft);flex-direction:column;justify-content:center;gap:2rem;transition:.4s;box-shadow:-10px 0 40px rgba(0,0,0,.5)}
+    .nav-links.open{right:0}
+    .burger{display:flex}
+    .split,.loc-grid,.book-wrap{grid-template-columns:1fr;gap:2.5rem}
+    .split img{height:360px}
+    .frame::before{display:none}.frame{padding:0}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .g-big{grid-column:1/-1;grid-row:span 1}.g-wide{grid-column:1/-1}.g-tall{grid-row:span 1}
+    .form-row{grid-template-columns:1fr}
+    .spec{border-right:none;border-bottom:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="container nav">
+    <a href="#hero" class="brand"><span><b>VILLA</b> <span class="gold">MONTEVERDE</span></span></a>
+    <nav class="nav-links" id="menu">
+      <a href="#about" onclick="closeMenu()">Smeštaj</a>
+      <a href="#why" onclick="closeMenu()">Zašto baš mi</a>
+      <a href="#gallery" onclick="closeMenu()">Galerija</a>
+      <a href="#amen" onclick="closeMenu()">Sadržaji</a>
+      <a href="#location" onclick="closeMenu()">Lokacija</a>
+      <a href="#book" class="nav-cta" onclick="closeMenu()">Rezerviši</a>
+    </nav>
+    <button class="burger" onclick="toggleMenu()" aria-label="Meni"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video class="hero-fg" autoplay muted loop playsinline poster="__IMG4__">
+    <source src="__HERO_VIDEO__" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <h1>Villa Monteverde</h1>
+    <div class="place">Stanišinci · Planina Goč</div>
+    <p class="tag">Ceo smeštaj samo za vas — A-frame vila sa pogledom na planinu, bazenom i fire pit kutkom. Mir, priroda i udobnost na dohvat ruke.</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn btn-primary">Rezervišite boravak</a>
+      <a href="#gallery" class="btn btn-ghost">Pogledajte galeriju</a>
+    </div>
+  </div>
+  <div class="scroll-ind">Skrolujte ↓</div>
+</section>
+
+<!-- SPECS -->
+<section class="specs">
+  <div class="container specs-grid">
+    <div class="spec"><div class="n">100 m²</div><div class="l">Površina</div></div>
+    <div class="spec"><div class="n">3</div><div class="l">Spavaće sobe</div></div>
+    <div class="spec"><div class="n">Bazen</div><div class="l">Na otvorenom</div></div>
+    <div class="spec"><div class="n">Đakuzi</div><div class="l">Hidromasaža</div></div>
+    <div class="spec"><div class="n">Fire pit</div><div class="l">& Roštilj</div></div>
+    <div class="spec"><div class="n">🐾</div><div class="l">Ljubimci OK</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="container split">
+    <div class="frame reveal"><img src="__IMG3__" alt="Villa Monteverde — eksterijer sa bazenom"></div>
+    <div class="reveal">
+      <div class="eyebrow">Dobrodošli</div>
+      <h2 class="section-title">Vaš mirni kutak<br>na padinama Goča</h2>
+      <p>Villa Monteverde je šarmantna kuća za odmor od <strong>100 m²</strong>, smeštena u mirnom okruženju, samo 15 km od Vrnjačke Banje. Vila raspolaže sa tri prostrane spavaće sobe, savršene za udoban boravak porodica ili grupe prijatelja.</p>
+      <p>Uživajte u predivnom pogledu na planinu i okolnu šumu, dok se opuštate u privatnosti kaskadno uređenog dvorišta. Na raspolaganju su vam fire pit za uživanje u večernjim satima i roštilj za pripremu obroka na otvorenom.</p>
+      <p>Savršeno mesto za sve one koji traže <span class="gold">mir, prirodu i udobnost</span> na dohvat ruke.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why" id="why">
+  <div class="container">
+    <div class="why-head reveal">
+      <div class="eyebrow">Zašto baš mi</div>
+      <h2 class="section-title">Iskustvo koje pamtite</h2>
+      <p class="lead">Sve što vam je potrebno za savršen predah od svakodnevice — na jednom mestu.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ico">🔑</div><h3>Privatnost</h3><p>Ceo smeštaj rezervisan samo za vas i vaše društvo — bez deljenja prostora.</p></div>
+      <div class="card reveal"><div class="ico">🏔️</div><h3>Pogled na Goč</h3><p>Netaknuta priroda, čist planinski vazduh i pogled koji se pamti.</p></div>
+      <div class="card reveal"><div class="ico">💦</div><h3>Bazen & Đakuzi</h3><p>Sezonski bazen na otvorenom i hidromasažna kada za potpuno opuštanje.</p></div>
+      <div class="card reveal"><div class="ico">🔥</div><h3>Fire pit & Roštilj</h3><p>Večeri uz vatru i domaću trpezu pod zvezdanim nebom.</p></div>
+      <div class="card reveal"><div class="ico">🚲</div><h3>Aktivnosti</h3><p>Besplatne bicikle, planinarske staze i Vrnjačka Banja na 15 km.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="why-head reveal" style="text-align:center">
+      <div class="eyebrow">Galerija</div>
+      <h2 class="section-title">Trenuci u Monteverde</h2>
+    </div>
+    <div class="gallery reveal">
+      <a class="g-big g-img"><img src="__IMG3__" alt="Eksterijer sa bazenom danju"></a>
+      <a class="g-wide g-img"><img src="__IMG4__" alt="Vila uveče sa fire pit"></a>
+      <a class="g-img"><img src="__IMG1__" alt="Enterijer — A-frame prozor"></a>
+      <a class="g-img"><img src="__IMG6__" alt="Kamin i trpezarija"></a>
+      <a class="g-wide g-img"><img src="__IMG2__" alt="Fire pit i vino uz zalazak"></a>
+      <a class="g-img"><img src="__IMG7__" alt="Kuhinja"></a>
+      <a class="g-img"><img src="__IMG8__" alt="Spavaća soba"></a>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="section amen" id="amen">
+  <div class="container">
+    <div class="why-head reveal" style="text-align:center">
+      <div class="eyebrow">Sadržaji & pogodnosti</div>
+      <h2 class="section-title">Sve je tu za vas</h2>
+    </div>
+    <div class="amen-grid reveal">
+      <div class="amen-item"><span class="dot">◆</span> Sezonski bazen na otvorenom</div>
+      <div class="amen-item"><span class="dot">◆</span> Hidromasažna kada / đakuzi</div>
+      <div class="amen-item"><span class="dot">◆</span> Fire pit & pribor za roštilj</div>
+      <div class="amen-item"><span class="dot">◆</span> Besplatan privatni parking</div>
+      <div class="amen-item"><span class="dot">◆</span> Besplatan WiFi internet</div>
+      <div class="amen-item"><span class="dot">◆</span> Klimatizovan prostor</div>
+      <div class="amen-item"><span class="dot">◆</span> Potpuno opremljena kuhinja</div>
+      <div class="amen-item"><span class="dot">◆</span> Frižider & aparat za kafu</div>
+      <div class="amen-item"><span class="dot">◆</span> Sopstveno kupatilo (tuš)</div>
+      <div class="amen-item"><span class="dot">◆</span> 3 spavaće sobe / porodične</div>
+      <div class="amen-item"><span class="dot">◆</span> Peškiri i posteljina</div>
+      <div class="amen-item"><span class="dot">◆</span> Terasa sa pogledom</div>
+      <div class="amen-item"><span class="dot">◆</span> Besplatne bicikle</div>
+      <div class="amen-item"><span class="dot">◆</span> Dozvoljeni kućni ljubimci</div>
+      <div class="amen-item"><span class="dot">◆</span> Soba za nepušače</div>
+      <div class="amen-item"><span class="dot">◆</span> Zajednički salon / dnevni boravak</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section" id="location">
+  <div class="container loc-grid">
+    <div class="reveal">
+      <div class="eyebrow">Lokacija</div>
+      <h2 class="section-title">Stanišinci, planina Goč</h2>
+      <p class="lead">Mirno naselje na padinama Goča, poznato po netaknutoj prirodi i čistom planinskom vazduhu. Idealno za planinarenje, vožnju bicikla i odmor — a samo 15 km od Vrnjačke Banje.</p>
+      <ul class="dist">
+        <li><span>Vrnjačka Banja</span><span>15 km</span></li>
+        <li><span>Bridge of Love (Most ljubavi)</span><span>15 km</span></li>
+        <li><span>Manastir Žiča</span><span>41 km</span></li>
+        <li><span>Aerodrom Morava</span><span>52 km</span></li>
+      </ul>
+    </div>
+    <div class="loc-map reveal">
+      <iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=20.70%2C43.50%2C20.95%2C43.62&amp;layer=mapnik&amp;marker=43.558%2C20.823" title="Mapa — Goč"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section book" id="book">
+  <div class="container book-wrap">
+    <div class="book-info reveal">
+      <div class="eyebrow">Rezervacija</div>
+      <h2 class="section-title">Rezervišite svoj boravak</h2>
+      <p class="lead">Pošaljite upit i javljamo vam se sa potvrdom dostupnosti i detaljima. Radujemo se vašoj poseti.</p>
+      <div class="contact-line">
+        <div class="ci">✆</div>
+        <div><small>Telefon</small><div>+381 6X XXX XXXX</div></div>
+      </div>
+      <a class="contact-line" href="https://www.instagram.com/villa.monteverde/" target="_blank" rel="noopener">
+        <div class="ci">◎</div>
+        <div><small>Instagram</small><div>@villa.monteverde</div></div>
+      </a>
+      <div class="contact-line">
+        <div class="ci">⌖</div>
+        <div><small>Adresa</small><div>Stanišinci, Goč — Srbija</div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form class="form" id="bookForm" onsubmit="return submitForm(event)">
+        <div class="form-row">
+          <div class="field"><label>Ime i prezime</label><input type="text" name="ime" required placeholder="Vaše ime"></div>
+          <div class="field"><label>Telefon</label><input type="tel" name="tel" required placeholder="+381 ..."></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" name="email" required placeholder="vas@email.com"></div>
+        <div class="form-row">
+          <div class="field"><label>Dolazak</label><input type="date" name="dolazak" required></div>
+          <div class="field"><label>Odlazak</label><input type="date" name="odlazak" required></div>
+        </div>
+        <div class="field"><label>Broj gostiju</label>
+          <select name="gosti">
+            <option>1–2 osobe</option><option>3–4 osobe</option><option>5–6 osoba</option><option>7+ osoba</option>
+          </select>
+        </div>
+        <div class="field"><label>Poruka (opciono)</label><textarea name="poruka" placeholder="Posebne želje, dolazak sa ljubimcem..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Pošaljite upit</button>
+        <p class="form-note">* Ovo je demo forma — upit se trenutno ne šalje nigde.</p>
+        <div class="form-success" id="formOk">✓ Hvala! Vaš upit je zabeležen (demo). Javljamo vam se uskoro.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-brand">Villa <span class="gold">Monteverde</span></div>
+    <p class="lead" style="margin:0 auto;color:var(--muted)">Mir, priroda i udobnost na padinama Goča.</p>
+    <div class="foot-links">
+      <a href="#about">Smeštaj</a>
+      <a href="#gallery">Galerija</a>
+      <a href="#amen">Sadržaji</a>
+      <a href="#location">Lokacija</a>
+      <a href="#book">Rezervacija</a>
+      <a href="https://www.instagram.com/villa.monteverde/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="copy">© 2026 Villa Monteverde · Stanišinci, Goč · Sva prava zadržana.</div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <span class="lb-close" onclick="closeLb()">×</span>
+  <span class="lb-nav lb-prev" onclick="navLb(-1)">‹</span>
+  <img id="lbImg" src="" alt="">
+  <span class="lb-nav lb-next" onclick="navLb(1)">›</span>
+</div>
+
+<script>
+  // Nav scroll state
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+  // Mobile menu
+  const menu=document.getElementById('menu');
+  function toggleMenu(){menu.classList.toggle('open')}
+  function closeMenu(){menu.classList.remove('open')}
+  // Reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // Lightbox
+  const imgs=[...document.querySelectorAll('.g-img img')];
+  let cur=0;
+  const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+  imgs.forEach((im,i)=>im.parentElement.addEventListener('click',()=>{cur=i;openLb()}));
+  function openLb(){lbImg.src=imgs[cur].src;lb.classList.add('open')}
+  function closeLb(){lb.classList.remove('open')}
+  function navLb(d){cur=(cur+d+imgs.length)%imgs.length;lbImg.src=imgs[cur].src}
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')navLb(1);if(e.key==='ArrowLeft')navLb(-1)});
+  // Demo form
+  function submitForm(e){e.preventDefault();document.getElementById('formOk').style.display='block';e.target.querySelector('button').style.display='none';return false}
+</script>
+</body>
+</html>
